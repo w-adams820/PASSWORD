@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>SentinelPass | Strong Password Tool</title>
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <!-- Google Fonts: Geist -->
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&amp;display=swap" rel="stylesheet"/>
+  <!-- External Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="p-4 md:p-8">
+  <!-- BEGIN: MainContainer -->
+  <main class="w-full max-w-lg" data-purpose="app-container">
+    <!-- BEGIN: HeaderSection -->
+    <header class="text-center mb-10" data-purpose="header">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-pink text-surface font-bold text-3xl mb-6">
+        
+      </div>
+      <h1 class="text-4xl md:text-5xl font-black uppercase tracking-tighter leading-none mb-2">
+        Strong <br/>
+        <span class="text-brand-grey">Password</span><br/>
+        <span class="text-white">Ideas</span>
+      </h1>
+      <p class="text-brand-pink uppercase tracking-widest text-sm font-semibold">You never thought of!</p>
+    </header>
+    <!-- END: HeaderSection -->
+
+    <!-- BEGIN: ToolCard -->
+    <section class="glass-panel p-6 md:p-8 rounded-custom shadow-2xl" data-purpose="tool-card">
+      <!-- Input Area -->
+      <div class="mb-8">
+        <label class="block text-xs uppercase tracking-widest text-brand-grey mb-3 font-bold" for="passwordInput">Secure Input</label>
+        <div class="relative">
+          <input autocomplete="off" class="w-full bg-surface-container-lowest border-2 border-surface-bright focus:border-accent text-black py-4 px-5 rounded-custom outline-none transition-all text-lg font-mono" id="passwordInput" placeholder="Type or generate..." type="text"/>
+          <button class="absolute right-3 top-1/2 -translate-y-1/2 text-brand-grey hover:text-accent p-2 transition-colors" id="copyBtn" title="Copy to clipboard">
+            <svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><rect height="13" rx="2" ry="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Strength Meter -->
+      <div class="mb-8" data-purpose="strength-meter">
+        <div class="flex justify-between items-end mb-2">
+          <span class="text-xs uppercase tracking-widest font-bold text-brand-grey">Strength Analysis</span>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-grey" id="strengthLabel">Waiting...</span>
+        </div>
+        <div class="h-1.5 w-full bg-surface-container-lowest rounded-full overflow-hidden">
+          <div class="strength-bar h-full w-0 bg-brand-grey" id="strengthBar"></div>
+        </div>
+        <!-- Checklist -->
+        <ul class="mt-4 grid grid-cols-2 gap-2 text-[10px] uppercase tracking-wider font-bold" id="checklist">
+          <li class="text-brand-grey flex items-center gap-2" data-check="length">
+            <span class="dot w-1.5 h-1.5 rounded-full bg-current"></span> 8+ Characters
+          </li>
+          <li class="text-brand-grey flex items-center gap-2" data-check="number">
+            <span class="dot w-1.5 h-1.5 rounded-full bg-current"></span> One Number
+          </li>
+          <li class="text-brand-grey flex items-center gap-2" data-check="symbol">
+            <span class="dot w-1.5 h-1.5 rounded-full bg-current"></span> One Symbol
+          </li>
+          <li class="text-brand-grey flex items-center gap-2" data-check="case">
+            <span class="dot w-1.5 h-1.5 rounded-full bg-current"></span> Mixed Case
+          </li>
+        </ul>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-3">
+        <button class="w-full bg-accent hover:bg-white text-surface font-black uppercase py-4 rounded-custom transition-all flex items-center justify-center gap-3 tracking-widest text-sm" id="generateBtn">
+          <svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+          Suggest Strong Password
+        </button>
+        <p class="text-center text-[10px] text-brand-grey uppercase tracking-widest opacity-50">
+          Strict Policy: No repeating characters or numbers
+        </p>
+      </div>
+    </section>
+    <!-- END: ToolCard -->
+
+    <footer class="mt-12 text-center" data-purpose="branding">
+      <div class="relative inline-block">
+        <div class="text-[10px] tracking-[0.3em] font-black uppercase text-brand-grey border-t border-surface-bright pt-4">
+          TALKBITZ.COM × OBSIDIAN SENTINEL
+        </div>
+      </div>
+    </footer>
+  </main>
+  <!-- END: MainContainer -->
+
+  <!-- External JavaScript Logic -->
+  <script src="script.js"></script>
+</body>
+</html>
