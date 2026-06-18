@@ -1,24 +1,24 @@
-/* Inline Tailwind configurations translated to base CSS layer extensions */
-@layer base {
-  :root {
-    --surface: #e52121;
-    --surface-bright: #3a3939;
-    --surface-container-lowest: #0e0e0e;
-    --brand-pink: #E29E9E;
-    --brand-grey: #8C8C8C;
-    --accent: #00f0ff;
-  }
+/* Core Tailwind Extended Color Utility Definitions */
+script + style, :root {
+  --surface: #131313;
+  --surface-bright: #3a3939;
+  --surface-container-lowest: #0e0e0e;
+  --surface-container-low: #1c1b1b;
+  --accent: #00f0ff;
+  --brand-pink: #E29E9E;
+  --brand-grey: #8C8C8C;
 }
 
-/* Custom layout rules */
+/* Global Application layout rules */
 body {
   background-color: #131313;
-  color: #0f0fc8;
+  color: #ffffff;
   font-family: 'Geist', sans-serif;
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden; /* Strict requirement: no browser viewport scrolling */
   background-image: radial-gradient(circle at 2px 2px, #1c1b1b 1px, transparent 0);
   background-size: 40px 40px;
 }
@@ -33,22 +33,28 @@ body {
   transition: width 0.3s ease-in-out, background-color 0.3s ease-in-out;
 }
 
-/* Map Tailwind runtime extended design values */
-.bg-surface { background-color: #131313; }
-.text-surface { color: #131313; }
-.bg-surface-container-lowest { background-color: #0e0e0e; }
-.border-surface-bright { border-color: #3a3939; }
-.border-t-surface-bright { border-top-color: #3a3939; }
-  
-.bg-brand-pink { background-color: #E29E9E; }
-.text-brand-pink { color: #E29E9E; }
-.text-brand-grey { color: #8C8C8C; }
-.bg-brand-grey { background-color: #8C8C8C; }
+/* Hide number input spinners natively */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
 
-.bg-accent { background-color: #00f0ff; }
-.text-accent { color: #00f0ff; }
-.focus\:border-accent:focus { border-color: #00f0ff; }
-.hover\:text-accent:hover { color: #00f0ff; }
+/* Custom mapping bridges for properties used with dynamic theme values */
+.bg-surface-container-low { background-color: var(--surface-container-low); }
+.bg-surface-container-lowest { background-color: var(--surface-container-lowest); }
+.border-surface-bright { border-color: var(--surface-bright); }
+.border-t-surface-bright { border-top-color: var(--surface-bright); }
+.bg-brand-pink { background-color: var(--brand-pink); }
+.text-brand-pink { color: var(--brand-pink); }
+.text-brand-grey { color: var(--brand-grey); }
+.bg-brand-grey { background-color: var(--brand-grey); }
+.bg-accent { background-color: var(--accent); }
+.text-accent { color: var(--accent); }
+.text-surface { color: var(--surface); }
+.focus\:border-accent:focus { border-color: var(--accent); }
+.border-accent { border-color: var(--accent); }
+.hover\:border-accent:hover { border-color: var(--accent); }
 
 .rounded-custom {
   border-radius: 4px;
