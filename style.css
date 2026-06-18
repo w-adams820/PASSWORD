@@ -12,7 +12,7 @@ script + style, :root {
 /* Global Application layout rules */
 body {
   background-color: #131313;
-  color: #ffffff;
+  color: #000000;
   font-family: 'Geist', sans-serif;
   height: 100vh;
   display: flex;
