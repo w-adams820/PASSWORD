@@ -1,0 +1,10 @@
+{
+  "name": "Strong Password Ideas",
+  "version": 2,
+  "public": true,
+  "buildCommand": "echo 'No build required'",
+  "framework": "static",
+  "projectSettings": {
+    "sourceFilesOutsideRootDirectory": false
+  }
+}
